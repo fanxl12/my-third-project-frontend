@@ -1,13 +1,47 @@
-import HealthChecker from '@/components/HealthChecker'
+import type { Metadata } from 'next'
+import { HeroSection } from '@/components/homepage/hero'
+import { NavCards } from '@/components/homepage/nav-cards'
+import { HotPosts } from '@/components/homepage/hot-posts'
+import { HotAttractions } from '@/components/homepage/hot-attractions'
+import { CityGrid } from '@/components/homepage/city-grid'
+import { AiAssistantEntry } from '@/components/homepage/ai-entry'
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: 'WanderChina — Explore China, One City at a Time',
+  description:
+    'WanderChina helps foreign travelers explore China with curated attraction guides, real traveler tips, and instant AI assistance.',
+  openGraph: {
+    title: 'WanderChina — Explore China, One City at a Time',
+    description:
+      'Curated attraction guides, real traveler tips, and instant AI assistance for your China adventure.',
+    images: ['/images/og-homepage.jpg'],
+    type: 'website',
+  },
+}
+
+const SECTION_GAP = 'py-20 md:py-12'
+
+export default function HomePage() {
   return (
-    <main className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <div className="text-center space-y-6">
-        <h1 className="text-3xl font-bold text-gray-800">My Third Project</h1>
-        <p className="text-gray-500">全栈开发骨架</p>
-        <HealthChecker />
+    <main>
+      <section id="hero">
+        <HeroSection />
+      </section>
+      <div className="mx-auto max-w-7xl px-4">
+        <section id="nav-cards" className={SECTION_GAP}>
+          <NavCards />
+        </section>
+        <section id="hot-posts" className={SECTION_GAP}>
+          <HotPosts />
+        </section>
+        <section id="hot-attractions" className={SECTION_GAP}>
+          <HotAttractions />
+        </section>
+        <section id="city-grid" className={SECTION_GAP}>
+          <CityGrid />
+        </section>
       </div>
+      <AiAssistantEntry />
     </main>
   )
 }

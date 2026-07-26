@@ -6,8 +6,12 @@ import { cn } from "@/lib/utils";
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
-  title: 'My Third Project',
-  description: '全栈开发骨架',
+  title: {
+    template: '%s | WanderChina',
+    default: 'WanderChina',
+  },
+  description:
+    'WanderChina helps foreign travelers explore China with curated attraction guides, real traveler tips, and instant AI assistance.',
 }
 
 export default function RootLayout({
