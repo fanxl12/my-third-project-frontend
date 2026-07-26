@@ -23,6 +23,7 @@ const SECTION_GAP = 'py-20 md:py-12'
 
 export default function HomePage() {
   return (
+    <>
     <main>
       <section id="hero">
         <HeroSection />
@@ -41,7 +42,8 @@ export default function HomePage() {
           <CityGrid />
         </section>
       </div>
-      <AiAssistantEntry />
     </main>
+    <AiAssistantEntry />
+    </>
   )
 }
