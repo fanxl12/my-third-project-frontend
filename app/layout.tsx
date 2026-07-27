@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-CN" className={cn("font-sans", geist.variable)}>
-      <body>{children}<Toaster position="top-center" richColors /></body>
+      <body>{children}<Toaster position="top-center" richColors style={{ zIndex: 60 }} /></body>
     </html>
   )
 }

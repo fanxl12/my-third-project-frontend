@@ -30,6 +30,8 @@ export function HeroSection() {
     inputRef.current!.value = ''
     setIsSubmitting(true)
     toast('Search is coming soon!', {
+      id: 'search-toast',
+      position: 'top-center',
       duration: 3000,
     })
 
@@ -81,7 +83,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20" />
 
       {/* Foreground content */}
-      <div className="relative z-10 flex w-full flex-col items-center px-4 pb-8">
+      <div className="relative z-10 flex w-full max-w-4xl flex-col items-center px-4 pb-8 md:px-8">
         {/* Headline */}
         <h1
           className="animate-fade-in-up text-center text-3xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl"
@@ -101,15 +103,15 @@ export function HeroSection() {
 
         {/* Search bar */}
         <div
-          className="animate-fade-in-up mt-8 flex w-full max-w-[90vw] items-center gap-2 sm:max-w-xl lg:max-w-2xl"
+          className="animate-fade-in-up mt-8 flex w-full max-w-[min(90vw,420px)] items-center gap-2 sm:max-w-xl lg:max-w-2xl"
           style={{ animationDelay: '200ms' }}
         >
           <Input
             ref={inputRef}
             maxLength={200}
             placeholder="Where are you headed?"
-            aria-label="Search destinations"
-            className="h-12 rounded-full border-0 bg-white/10 text-white backdrop-blur-xl placeholder:text-white/50 focus-visible:ring-2 focus-visible:ring-white/30"
+            aria-label="Search destinations and guides"
+            className="h-12 rounded-full border-0 bg-white/10 text-white backdrop-blur-xl placeholder:text-white/50 focus-visible:ring-2 focus-visible:ring-blue-500"
             onKeyDown={handleKeyDown}
             disabled={isSubmitting}
           />

@@ -11,8 +11,12 @@ function useAiChatPanel() {
   const [isOpen, setIsOpen] = useState(false)
   const [inputValue, setInputValue] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
+  const lastToggleRef = useRef(0)
 
   const toggle = useCallback(() => {
+    const now = Date.now()
+    if (now - lastToggleRef.current < 350) return
+    lastToggleRef.current = now
     setIsOpen((prev) => !prev)
   }, [])
 
@@ -25,6 +29,7 @@ function useAiChatPanel() {
     const value = inputValue.trim()
     if (!value) return
     toast('AI Assistant is coming soon! Browse attraction guides in the meantime.', {
+      position: 'top-center',
       duration: 3000,
     })
     setInputValue('')
@@ -79,10 +84,20 @@ export function AiAssistantEntry() {
         <Bot className="h-6 w-6" aria-hidden="true" />
       </button>
 
+      {/* Mobile overlay — z-40, between button and panel */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/30 md:hidden"
+          onClick={close}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Panel container */}
       <div
         className={cn(
-          'fixed z-50 transition-all duration-300 ease-out',
+          'fixed z-50 transition-all duration-300',
+          isOpen ? 'ease-out' : 'ease-in',
           isOpen
             ? 'pointer-events-auto translate-y-0 opacity-100'
             : 'pointer-events-none translate-y-4 opacity-0',
@@ -91,15 +106,6 @@ export function AiAssistantEntry() {
           'h-[60vh] md:w-[380px] md:h-[480px]',
         )}
       >
-        {/* Mobile overlay */}
-        {isOpen && (
-          <div
-            className="fixed inset-0 -z-10 bg-black/30 md:hidden"
-            onClick={close}
-            aria-hidden="true"
-          />
-        )}
-
         {/* Header */}
         <div className="flex items-center justify-between border-b px-4 py-3">
           <h2 className="text-base font-semibold text-gray-900">AI Assistant</h2>
