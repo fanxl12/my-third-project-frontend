@@ -7,13 +7,13 @@ import { CityGrid } from '@/components/homepage/city-grid'
 import { AiAssistantEntry } from '@/components/homepage/ai-entry'
 
 export const metadata: Metadata = {
-  title: 'WanderChina — Explore China, One City at a Time',
+  title: 'WanderChina — China, Simplified.',
   description:
-    'WanderChina helps foreign travelers explore China with curated attraction guides, real traveler tips, and instant AI assistance.',
+    'WanderChina helps foreign travelers navigate China with verified attraction guides, a community of real travelers, and instant AI assistance.',
   openGraph: {
-    title: 'WanderChina — Explore China, One City at a Time',
+    title: 'WanderChina — China, Simplified.',
     description:
-      'Curated attraction guides, real traveler tips, and instant AI assistance for your China adventure.',
+      'Verified attraction guides, a community of real travelers, and instant AI assistance for your China adventure.',
     images: ['/images/og-homepage.jpg'],
     type: 'website',
   },
