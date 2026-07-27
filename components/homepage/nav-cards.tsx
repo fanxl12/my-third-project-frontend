@@ -1,5 +1,3 @@
-'use client'
-
 import Link from 'next/link'
 import { MessageCircle, MapPin, Bot, type LucideIcon } from 'lucide-react'
 
@@ -43,9 +41,9 @@ function NavCard({ icon: Icon, title, description, href, ariaLabel }: NavItem) {
     <Link
       href={href}
       aria-label={ariaLabel}
-      className="rounded-xl bg-white p-8 shadow-md transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg"
+      className="rounded-xl bg-white p-8 shadow-md transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
     >
-      <Icon className="mb-4 h-8 w-8 text-blue-500" aria-hidden="true" />
+      <Icon className="mb-4 h-7 w-7 text-blue-500 sm:h-8 sm:w-8" aria-hidden="true" />
       <h3 className="mb-1 text-lg font-semibold text-gray-900">{title}</h3>
       <p className="text-sm text-gray-500">{description}</p>
     </Link>

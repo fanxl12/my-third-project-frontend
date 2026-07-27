@@ -2,11 +2,15 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { AlertCircle, ImageOff } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { mockFetch } from '@/lib/mock-api'
+
+const BLUR_PLACEHOLDER =
+  'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoMAAYAAwAcJQBOgB17AAAD++MswrAAAAA='
 
 interface HotAttraction {
   id: string
@@ -101,9 +105,13 @@ function useHotAttractions() {
 
     setState({ status: 'loading' })
 
-    mockFetch(MOCK_ATTRACTIONS, 600, false, controller.signal)
+    mockFetch<HotAttraction[]>(MOCK_ATTRACTIONS, 600, false, controller.signal)
       .then((data) => {
-        setState(data.length === 0 ? { status: 'empty' } : { status: 'success', data })
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid response format')
+        }
+        const sorted = [...data].sort((a, b) => b.viewCount - a.viewCount)
+        setState(sorted.length === 0 ? { status: 'empty' } : { status: 'success', data: sorted })
       })
       .catch((err) => {
         if (err.name === 'AbortError') return
@@ -147,6 +155,35 @@ function FallbackImage() {
   )
 }
 
+function AttractionImage({
+  imageUrl,
+  nameEn,
+}: {
+  imageUrl: string
+  nameEn: string
+}) {
+  const [error, setError] = useState(false)
+
+  if (error || !imageUrl) {
+    return <FallbackImage />
+  }
+
+  return (
+    <div className="relative aspect-[4/3]">
+      <Image
+        src={imageUrl}
+        alt={nameEn}
+        fill
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        placeholder="blur"
+        blurDataURL={BLUR_PLACEHOLDER}
+        className="rounded-t-xl object-cover transition-transform duration-200 ease-out group-hover:scale-105"
+        onError={() => setError(true)}
+      />
+    </div>
+  )
+}
+
 export function HotAttractions() {
   const { state, retry } = useHotAttractions()
 
@@ -186,14 +223,10 @@ export function HotAttractions() {
           key={attraction.id}
           href={`/attractions/${attraction.id}`}
           aria-label={`View attraction: ${attraction.nameEn || 'Unknown Attraction'}`}
-          className="group rounded-xl bg-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg"
+          className="group rounded-xl bg-white shadow-md transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-lg"
         >
           <div className="relative overflow-hidden rounded-t-xl">
-            {attraction.imageUrl ? (
-              <div className="aspect-[4/3] bg-gray-100" />
-            ) : (
-              <FallbackImage />
-            )}
+            <AttractionImage imageUrl={attraction.imageUrl} nameEn={attraction.nameEn} />
             <Badge className="absolute bottom-2 left-2">{attraction.city}</Badge>
           </div>
           <div className="p-3">

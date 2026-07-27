@@ -7,11 +7,13 @@ import { CityGrid } from '@/components/homepage/city-grid'
 import { AiAssistantEntry } from '@/components/homepage/ai-entry'
 
 export const metadata: Metadata = {
-  title: 'WanderChina — China, Simplified.',
+  title: {
+    absolute: 'WanderChina — Explore China, One City at a Time',
+  },
   description:
     'WanderChina helps foreign travelers navigate China with verified attraction guides, a community of real travelers, and instant AI assistance.',
   openGraph: {
-    title: 'WanderChina — China, Simplified.',
+    title: 'WanderChina — Explore China, One City at a Time',
     description:
       'Verified attraction guides, a community of real travelers, and instant AI assistance for your China adventure.',
     images: ['/images/og-homepage.jpg'],
@@ -42,8 +44,8 @@ export default function HomePage() {
           <CityGrid />
         </section>
       </div>
+      <AiAssistantEntry />
     </main>
-    <AiAssistantEntry />
     </>
   )
 }

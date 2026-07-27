@@ -139,10 +139,17 @@ function useHotPosts() {
 
     mockFetch(MOCK_POSTS, 800, false, controller.signal)
       .then((data) => {
-        setState(data.length === 0 ? { status: 'empty' } : { status: 'success', data })
+        if (!Array.isArray(data)) {
+          throw new Error('Invalid response format')
+        }
+        const sorted = [...data].sort((a, b) => b.upvoteCount - a.upvoteCount)
+        setState(sorted.length === 0 ? { status: 'empty' } : { status: 'success', data: sorted })
       })
       .catch((err) => {
         if (err.name === 'AbortError') return
+        if (process.env.NODE_ENV === 'development') {
+          console.error('[HotPosts] Failed to fetch posts:', err)
+        }
         setState({ status: 'error', error: err.message })
       })
   }, [])
@@ -163,21 +170,22 @@ function timeAgo(dateStr: string): string {
 
   if (diffDays === 0) return 'Today'
   if (diffDays === 1) return 'Yesterday'
-  return `${diffDays} days ago`
+  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+  return rtf.format(-diffDays, 'day')
 }
 
 function PostSkeletons() {
   return (
     <>
       {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="rounded-xl border border-gray-100 bg-white p-5">
-          <Skeleton className="mb-2 h-5 w-3/4" aria-label="Loading posts" aria-busy="true" />
-          <Skeleton className="mb-3 h-4 w-full" aria-hidden="true" />
-          <Skeleton className="mb-3 h-4 w-2/3" aria-hidden="true" />
+        <div key={i} className="rounded-xl border border-gray-100 bg-white p-5" role="status" aria-label="Loading posts" aria-busy="true">
+          <Skeleton className="mb-2 h-5 w-3/4" />
+          <Skeleton className="mb-3 h-4 w-full" />
+          <Skeleton className="mb-3 h-4 w-2/3" />
           <div className="flex items-center gap-3">
-            <Skeleton className="h-4 w-12" aria-hidden="true" />
-            <Skeleton className="h-5 w-16 rounded-full" aria-hidden="true" />
-            <Skeleton className="h-4 w-16" aria-hidden="true" />
+            <Skeleton className="h-4 w-12" />
+            <Skeleton className="h-5 w-16 rounded-full" />
+            <Skeleton className="h-4 w-16" />
           </div>
         </div>
       ))}
